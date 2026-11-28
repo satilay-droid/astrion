@@ -71,7 +71,7 @@
         /* Hero Section */
         .hero {
             text-align: center;
-            padding: 100px 8% 80px;
+            padding: 100px 8% 60px;
             max-width: 1100px;
             margin: 0 auto;
         }
@@ -143,10 +143,10 @@
             border-color: var(--accent-cyan);
         }
 
-        /* Media / Screenshot Showcase */
+        /* Media / Video Showcase */
         .showcase {
             max-width: 1000px;
-            margin: 20px auto 80px;
+            margin: 10px auto 80px;
             padding: 0 8%;
         }
 
@@ -156,20 +156,18 @@
             background: var(--bg-card);
             border: 1px solid var(--border-glow);
             border-radius: 14px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 240, 255, 0.12);
             overflow: hidden;
             position: relative;
         }
 
-        .media-frame img {
+        .media-frame iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            border: 0;
         }
 
         /* Sections */
@@ -282,6 +280,7 @@
     <header>
         <div class="logo">ASTRION</div>
         <nav>
+            <a href="#trailer">Trailer</a>
             <a href="#features">Features</a>
             <a href="#worlds">5 Worlds</a>
             <a href="#platforms">Platforms</a>
@@ -300,12 +299,15 @@
             </div>
         </section>
 
-        <div class="showcase">
+        <div class="showcase" id="trailer">
             <div class="media-frame">
-                <!-- Oyun ekran görüntüsü eklemek için aşağıdaki yorumu açıp dosya adını yazabilirsin: -->
-                <!-- <img src="screenshot.png" alt="Astrion Gameplay"> -->
-                <p style="font-size: 1.1rem; color: #00f0ff; margin-bottom: 8px;">[ GAMEPLAY TRAILER / SCREENSHOT AREA ]</p>
-                <p style="font-size: 0.9rem;">Replace this placeholder with your Astrion gameplay image or YouTube embed.</p>
+                <iframe 
+                    src="https://www.youtube.com/embed/rszPjTalUxU?rel=0&modestbranding=1" 
+                    title="Astrion Official Gameplay Trailer" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen>
+                </iframe>
             </div>
         </div>
 
