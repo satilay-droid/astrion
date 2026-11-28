@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTRION — 2D Sci-Fi Arena Survival Roguelite</title>
+    <meta name="description" content="Survive relentless alien swarms across 5 hostile worlds in Astrion, a fast-paced 2D Sci-Fi Arena Survival Roguelite.">
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --bg-card: #0f172a;
+            --bg-card-hover: #16213e;
+            --accent-cyan: #00f0ff;
+            --accent-orange: #ff5500;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(0, 240, 255, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 85, 0, 0.06) 0%, transparent 40%);
+        }
+
+        /* Header / Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(7, 11, 20, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 8% 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid var(--border-glow);
+            border-radius: 50px;
+            color: var(--accent-cyan);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            font-weight: 900;
+            letter-spacing: 6px;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, #ffffff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: #04070d;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        /* Media / Screenshot Showcase */
+        .showcase {
+            max-width: 1000px;
+            margin: 20px auto 80px;
+            padding: 0 8%;
+        }
+
+        .media-frame {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .media-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Sections */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        /* Features Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 28px;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-4px);
+        }
+
+        .card h3 {
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Worlds List */
+        .worlds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+        }
+
+        .world-card {
+            background: linear-gradient(180deg, var(--bg-card) 0%, rgba(15, 23, 42, 0.5) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 3px solid var(--accent-orange);
+            border-radius: 10px;
+            padding: 22px 18px;
+        }
+
+        .world-num {
+            font-size: 0.75rem;
+            color: var(--accent-orange);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .world-card h4 {
+            font-size: 1.1rem;
+            margin: 6px 0 8px;
+        }
+
+        .world-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 40px 8%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            margin: 0 12px;
+        }
+
+        @media (max-width: 640px) {
+            nav { display: none; }
+            .hero { padding-top: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ASTRION</div>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#worlds">5 Worlds</a>
+            <a href="#platforms">Platforms</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="badge">2D Sci-Fi Arena Survival Roguelite</div>
+            <h1>ASTRION</h1>
+            <p>Pilot your combat unit through hostile alien sectors. Fuse devastating weapons, deploy autonomous combat drones, and survive relentless waves across five unforgiving worlds.</p>
+            <div class="cta-group" id="platforms">
+                <a href="#" class="btn btn-primary">Coming Soon on Google Play</a>
+                <a href="#" class="btn btn-secondary">Steam PC — Wishlist Soon</a>
+            </div>
+        </section>
+
+        <div class="showcase">
+            <div class="media-frame">
+                <!-- Oyun ekran görüntüsü eklemek için aşağıdaki yorumu açıp dosya adını yazabilirsin: -->
+                <!-- <img src="screenshot.png" alt="Astrion Gameplay"> -->
+                <p style="font-size: 1.1rem; color: #00f0ff; margin-bottom: 8px;">[ GAMEPLAY TRAILER / SCREENSHOT AREA ]</p>
+                <p style="font-size: 0.9rem;">Replace this placeholder with your Astrion gameplay image or YouTube embed.</p>
+            </div>
+        </div>
+
+        <section id="features">
+            <h2 class="section-title">Core Systems</h2>
+            <p class="section-subtitle">Every run is a tactical race to evolve your arsenal before the swarm overwhelms you.</p>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Weapon Fusion</h3>
+                    <p>Combine and evolve high-tech weaponry mid-battle to unlock devastating synergistic firepower and screen-clearing abilities.</p>
+                </div>
+                <div class="card">
+                    <h3>Autonomous Drones</h3>
+                    <p>Equip, upgrade, and synchronize tactical support drones and sentry turrets across worlds to cover your blind spots.</p>
+                </div>
+                <div class="card">
+                    <h3>Hangar Progression</h3>
+                    <p>Extract scrap and resources from defeated enemies to permanently upgrade your ship's hull, dual-layer shields, and core modules.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="worlds">
+            <h2 class="section-title">Five Hostile Worlds</h2>
+            <p class="section-subtitle">Conquer distinct planetary biomes, each guarded by unique enemy rosters and colossal bosses.</p>
+            <div class="worlds-grid">
+                <div class="world-card">
+                    <div class="world-num">SECTOR 01</div>
+                    <h4>Dust Valley</h4>
+                    <p>Arid frontier wastelands swarming with fast scavenger broods.</p>
+                </div>
+                <div class="world-card">
+                    <div class="world-num">SECTOR 02</div>
+                    <h4>Toxic Refinery</h4>
+                    <p>Abandoned industrial complexes flooded with corrosive hazards.</p>
+                </div>
+                <div class="world-card">
+                    <div class="world-num">SECTOR 03</div>
+                    <h4>Frost Matrix</h4>
+                    <p>Sub-zero crystalline plains concealing armored cryo-constructs.</p>
+                </div>
+                <div class="world-card">
+                    <div class="world-num">SECTOR 04</div>
+                    <h4>Acid Dunes</h4>
+                    <p>Shifting chemical deserts inhabited by burrowing apex predators.</p>
+                </div>
+                <div class="world-card">
+                    <div class="world-num">SECTOR 05</div>
+                    <h4>Magma Forge</h4>
+                    <p>Volcanic core facilities defended by the ultimate planetary boss.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p style="margin-bottom: 12px;">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="mailto:contact@astriongame.com">Contact Support</a>
+        </p>
+        <p>&copy; 2026 Astrion Game. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
