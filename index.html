@@ -221,6 +221,35 @@
             font-size: 0.95rem;
         }
 
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            background: var(--bg-card);
+            aspect-ratio: 16 / 9;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
         /* Worlds List */
         .worlds-grid {
             display: grid;
@@ -282,6 +311,7 @@
         <nav>
             <a href="#trailer">Trailer</a>
             <a href="#features">Features</a>
+            <a href="#gallery">Gallery</a>
             <a href="#worlds">5 Worlds</a>
             <a href="#platforms">Platforms</a>
             <a href="privacy.html">Privacy Policy</a>
@@ -302,7 +332,7 @@
         <div class="showcase" id="trailer">
             <div class="media-frame">
                 <iframe 
-                    src="https://www.youtube.com/embed/rszPjTalUxU?rel=0&modestbranding=1" 
+                    src="https://www.youtube.com/embed/rszPjTalUxU?autoplay=1&mute=1&loop=1&playlist=rszPjTalUxU&rel=0&modestbranding=1" 
                     title="Astrion Official Gameplay Trailer" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                     referrerpolicy="strict-origin-when-cross-origin" 
@@ -327,6 +357,17 @@
                     <h3>Hangar Progression</h3>
                     <p>Extract scrap and resources from defeated enemies to permanently upgrade your ship's hull, dual-layer shields, and core modules.</p>
                 </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2 class="section-title">Gameplay Screenshots</h2>
+            <p class="section-subtitle">Intense arena combat, weapon evolutions, and boss encounters in action.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="screen1.jpg" alt="Astrion Gameplay 1"></div>
+                <div class="gallery-item"><img src="screen2.jpg" alt="Astrion Gameplay 2"></div>
+                <div class="gallery-item"><img src="screen3.jpg" alt="Astrion Gameplay 3"></div>
+                <div class="gallery-item"><img src="screen4.jpg" alt="Astrion Gameplay 4"></div>
             </div>
         </section>
 
