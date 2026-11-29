@@ -262,7 +262,25 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-top: 3px solid var(--accent-orange);
             border-radius: 10px;
-            padding: 22px 18px;
+            overflow: hidden;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .world-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-orange);
+        }
+
+        .world-thumb {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .world-info {
+            padding: 18px 16px 22px;
         }
 
         .world-num {
@@ -376,29 +394,44 @@
             <p class="section-subtitle">Conquer distinct planetary biomes, each guarded by unique enemy rosters and colossal bosses.</p>
             <div class="worlds-grid">
                 <div class="world-card">
-                    <div class="world-num">SECTOR 01</div>
-                    <h4>Dust Valley</h4>
-                    <p>Arid frontier wastelands swarming with fast scavenger broods.</p>
+                    <img src="world1.jpg" alt="Dust Valley" class="world-thumb">
+                    <div class="world-info">
+                        <div class="world-num">SECTOR 01</div>
+                        <h4>Dust Valley</h4>
+                        <p>Arid frontier wastelands swarming with fast scavenger broods.</p>
+                    </div>
                 </div>
                 <div class="world-card">
-                    <div class="world-num">SECTOR 02</div>
-                    <h4>Toxic Refinery</h4>
-                    <p>Abandoned industrial complexes flooded with corrosive hazards.</p>
+                    <img src="world2.jpg" alt="Toxic Refinery" class="world-thumb">
+                    <div class="world-info">
+                        <div class="world-num">SECTOR 02</div>
+                        <h4>Toxic Refinery</h4>
+                        <p>Abandoned industrial complexes flooded with corrosive hazards.</p>
+                    </div>
                 </div>
                 <div class="world-card">
-                    <div class="world-num">SECTOR 03</div>
-                    <h4>Frost Matrix</h4>
-                    <p>Sub-zero crystalline plains concealing armored cryo-constructs.</p>
+                    <img src="world3.jpg" alt="Frost Matrix" class="world-thumb">
+                    <div class="world-info">
+                        <div class="world-num">SECTOR 03</div>
+                        <h4>Frost Matrix</h4>
+                        <p>Sub-zero crystalline plains concealing armored cryo-constructs.</p>
+                    </div>
                 </div>
                 <div class="world-card">
-                    <div class="world-num">SECTOR 04</div>
-                    <h4>Acid Dunes</h4>
-                    <p>Shifting chemical deserts inhabited by burrowing apex predators.</p>
+                    <img src="world4.jpg" alt="Acid Dunes" class="world-thumb">
+                    <div class="world-info">
+                        <div class="world-num">SECTOR 04</div>
+                        <h4>Acid Dunes</h4>
+                        <p>Shifting chemical deserts inhabited by burrowing apex predators.</p>
+                    </div>
                 </div>
                 <div class="world-card">
-                    <div class="world-num">SECTOR 05</div>
-                    <h4>Magma Forge</h4>
-                    <p>Volcanic core facilities defended by the ultimate planetary boss.</p>
+                    <img src="world5.jpg" alt="Magma Forge" class="world-thumb">
+                    <div class="world-info">
+                        <div class="world-num">SECTOR 05</div>
+                        <h4>Magma Forge</h4>
+                        <p>Volcanic core facilities defended by the ultimate planetary boss.</p>
+                    </div>
                 </div>
             </div>
         </section>
